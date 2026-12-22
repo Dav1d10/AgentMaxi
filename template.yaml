@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Agent Maxi serverless backend foundation
+
+Resources:
+  MaxiHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+
+  MaxiApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: maxi.handlers.http.handler
+      Runtime: python3.14
+      Architectures:
+        - arm64
+      MemorySize: 256
+      Timeout: 10
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref MaxiHttpApi
+            Path: /health
+            Method: GET
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for the Maxi HTTP API
+    Value: !Sub 'https://${MaxiHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
