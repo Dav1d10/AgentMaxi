@@ -1,0 +1,6 @@
+# Local, Git-ignored files copied into each new agent worktree.
+# Copies are read-only by convention: edit the originals in the main checkout.
+docs/
+AGENTS.md
+CLAUDE.md
+.agents/skills/

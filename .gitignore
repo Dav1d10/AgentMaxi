@@ -3,6 +3,7 @@ AGENTS.md
 CLAUDE.md
 .agents/skills/
 .claude/skills/
+.claude/worktrees/
 
 # Python and local tooling
 .venv/
