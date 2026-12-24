@@ -1,4 +1,4 @@
-docs/*
+docs/
 AGENTS.md
 CLAUDE.md
 .agents/skills/
