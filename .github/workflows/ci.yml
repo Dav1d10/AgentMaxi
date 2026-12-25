@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install dependencies
+        run: |
+          uv venv
+          uv pip install -r requirements-dev.txt
+          uv pip check
+
+      - name: Check formatting
+        run: .venv/bin/ruff format --check .
+
+      - name: Lint
+        run: .venv/bin/ruff check .
+
+      - name: Test
+        run: .venv/bin/python -m pytest
+
+      # The Lambda package contains only the runtime manifest, so a development
+      # dependency imported by the application would fail after deployment.
+      - name: Import the Lambda handler with runtime dependencies only
+        run: >-
+          uv run --isolated --no-project --with-requirements src/requirements.txt
+          python -c "import maxi.handlers.http"
+        env:
+          PYTHONPATH: src
+
+      - name: Validate the SAM template
+        run: sam validate --lint
+        env:
+          SAM_CLI_TELEMETRY: "0"
