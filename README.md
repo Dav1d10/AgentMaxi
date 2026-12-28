@@ -34,6 +34,22 @@ curl http://127.0.0.1:8000/health
 
 Interactive API documentation is available at <http://127.0.0.1:8000/docs>.
 
+## Configuration
+
+Maxi reads these variables at startup. Values are case-sensitive.
+
+| Variable | Purpose and accepted values | Default |
+| --- | --- | --- |
+| `MAXI_ENVIRONMENT` | Environment label for the service and its logs. Use `local`, `development`, or `production`. | `local` |
+| `MAXI_LOG_LEVEL` | Minimum level for Maxi's application logs. Use `DEBUG`, `INFO`, `WARNING`, `ERROR`, or `CRITICAL`. | `INFO` |
+
+Maxi emits one JSON log record per request that meets the log level. Unexpected
+errors before response headers are sent return a generic HTTP 500 with a
+server-generated `request_id` that matches the error log. The error log contains
+the exception type and up to 20 code locations with file names, line numbers,
+and function names. It omits the exception message. Keep `MAXI_LOG_LEVEL` at
+`ERROR` or below to retain those records.
+
 ## Checks
 
 ```bash
