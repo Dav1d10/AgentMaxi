@@ -2,11 +2,43 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: Agent Maxi serverless backend foundation
 
+Parameters:
+  Environment:
+    Type: String
+    Description: Deployment environment, passed to the application and added to resource tags
+    Default: development
+    AllowedValues:
+      - development
+      - production
+  LogLevel:
+    Type: String
+    Description: Minimum level of the application logs
+    Default: INFO
+    AllowedValues:
+      - DEBUG
+      - INFO
+      - WARNING
+      - ERROR
+      - CRITICAL
+  # No default, so a first deployment cannot silently omit the cost alerts.
+  BudgetAlertEmail:
+    Type: String
+    Description: Email address that receives the monthly cost alerts
+    NoEcho: true
+    AllowedPattern: '[^@\s]+@[^@\s]+\.[^@\s]+'
+    ConstraintDescription: must be an email address
+
 Resources:
   MaxiHttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
       StageName: '$default'
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
+      Tags:
+        Project: agent-maxi
+        Environment: !Ref Environment
 
   MaxiApiFunction:
     Type: AWS::Serverless::Function
@@ -18,6 +50,18 @@ Resources:
         - arm64
       MemorySize: 256
       Timeout: 10
+      Role: !GetAtt MaxiApiRole.Arn
+      # The application writes JSON records itself. Lambda's default text format
+      # keeps them unwrapped.
+      LoggingConfig:
+        LogGroup: !Ref MaxiApiLogGroup
+      Environment:
+        Variables:
+          MAXI_ENVIRONMENT: !Ref Environment
+          MAXI_LOG_LEVEL: !Ref LogLevel
+      Tags:
+        Project: agent-maxi
+        Environment: !Ref Environment
       Events:
         Health:
           Type: HttpApi
@@ -26,7 +70,86 @@ Resources:
             Path: /health
             Method: GET
 
+  MaxiApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: agent-maxi
+        - Key: Environment
+          Value: !Ref Environment
+
+  # Replaces the role SAM would generate, whose managed policy can write to
+  # every log group in the AWS project.
+  MaxiApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WriteOwnLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt MaxiApiLogGroup.Arn
+      Tags:
+        - Key: Project
+          Value: agent-maxi
+        - Key: Environment
+          Value: !Ref Environment
+
+  # Covers the whole AWS project, including resources outside this stack. It has
+  # no fixed name because changing its notifications replaces the budget, and
+  # budget names must be unique.
+  MonthlyCostBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 5
+          Unit: USD
+        # Count usage paid with credits, which would otherwise hide spending.
+        CostTypes:
+          IncludeCredit: false
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 20
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetAlertEmail
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetAlertEmail
+      ResourceTags:
+        - Key: Project
+          Value: agent-maxi
+        - Key: Environment
+          Value: !Ref Environment
+
 Outputs:
   ApiUrl:
     Description: Base URL for the Maxi HTTP API
     Value: !Sub 'https://${MaxiHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  BudgetName:
+    Description: Name of the monthly cost budget
+    Value: !Ref MonthlyCostBudget

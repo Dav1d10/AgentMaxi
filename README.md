@@ -54,6 +54,8 @@ To apply formatting and safe lint fixes:
 
 ## Infrastructure
 
+`template.yaml` defines the function, its HTTP API, a log group that keeps records for 14 days, a role that can write only to that log group, and a monthly cost budget. `samconfig.toml` sets the stack name (`maxi-development`) and the region (`us-east-2`) for the commands below.
+
 Validate the template, without AWS credentials:
 
 ```bash
@@ -68,6 +70,62 @@ sam local start-api
 curl http://127.0.0.1:3000/health # in another terminal
 ```
 
+### Deploy
+
+Deployment creates AWS resources that can incur cost. Use credentials for the target AWS project. Before deploying, confirm its region in AWS Settings under **View all projects → Overview → Additional Info → Region**, and update `samconfig.toml` if it differs from `us-east-2`.
+
+```bash
+sam build --use-container && (
+  printf 'Budget alert email: '
+  IFS= read -rs maxi_budget_email || exit
+  printf '\n'
+  sam deploy --parameter-overrides "BudgetAlertEmail=$maxi_budget_email"
+)
+```
+
+SAM shows the planned changes and asks for confirmation before applying them. The first deployment also creates the `aws-sam-cli-managed-default` stack, whose S3 bucket stores deployment packages; SAM creates it before asking.
+
+The prompt keeps the email out of shell history. Keep the address out of the repository and omit `--save-params` when supplying it. For later deployments with the same address, run `sam build --use-container && sam deploy` to reuse the stored value.
+
+### Verify
+
+```bash
+sam list stack-outputs
+```
+
+Set `maxi_api_url` to the `ApiUrl` output and request `/health`.
+
+```bash
+maxi_api_url='https://your-api-id.execute-api.us-east-2.amazonaws.com'
+curl -i "${maxi_api_url%/}/health"
+```
+
+The public route returns `200` with `{"status":"ok"}`. API Gateway applies a best-effort throttle of 5 requests per second with a burst of 10. Throttled requests receive `429`.
+
+### Read logs
+
+```bash
+sam logs --name MaxiApiFunction --start-time '10min ago'
+sam logs --name MaxiApiFunction --tail
+```
+
+### Cost alerts
+
+The USD 5 monthly budget covers the entire AWS project. It emails when the month's cost passes USD 1 and USD 5, and counts usage paid with AWS credits. Spending can continue after an alert. Budgets without actions are free. [AWS Budgets pricing](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/)
+
+- In the Billing and Cost Management console, find the budget using the `BudgetName` stack output. AWS sends a verification email after the first deployment. Alerts start after the recipient opens its link while signed in to the AWS project. The link expires after 12 hours. If it expired or never arrived, send it again from the budget's page in the console.
+- Cost data is updated up to three times a day, so alerts can arrive many hours after the usage.
+
+### Tear down
+
+```bash
+sam delete
+```
+
+Answer yes to deleting the stack and its `maxi-development` folder in S3. This removes the API, function, role, log group with its logs, and budget. Cost alerts stop at that point, so check the Billing console for charges that post later.
+
+The `aws-sam-cli-managed-default` stack and its bucket remain because other SAM applications in the region may share them. S3 records a delete marker for each deleted key, so the packages' object versions remain billable. In a shared bucket, use **Show versions** in the S3 console to remove object versions and delete markers under `maxi-development/`. If the bucket is dedicated to Maxi, use **Empty** in the S3 console and then delete the managed stack from the CloudFormation console.
+
 ## Project layout
 
 | Path | Contents |
@@ -81,3 +139,4 @@ curl http://127.0.0.1:3000/health # in another terminal
 | `requirements-dev.txt` | Runtime and local development dependencies |
 | `tests` | Unit and integration tests |
 | `template.yaml` | AWS SAM infrastructure |
+| `samconfig.toml` | SAM deployment settings |
