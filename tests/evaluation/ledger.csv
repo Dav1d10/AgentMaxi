@@ -1,0 +1,89 @@
+page_id,date,end_date,merchant,amount,categories,cards,service_ids,services_complete
+txn-001,2025-04-14,,Mercado La Espiga,182400,Food and Drinks,Débito,,yes
+txn-002,2025-04-22,,Café Lumbre,14500,Food and Drinks,Crédito,,yes
+txn-003,2025-05-06,,Mercado La Espiga,164300,Food and Drinks,Débito,,yes
+txn-004,2025-05-17,,Colibrí,18700,Transportation,Billetera,,yes
+txn-005,2025-05-29,,Tienda Nómada,129900,Shopping,Crédito,,yes
+txn-006,2025-06-08,,Café Lumbre,16200,Food and Drinks,Crédito,,yes
+txn-007,2025-06-12,,LA ESPIGA 014,151250,Food and Drinks,Débito,,yes
+txn-008,2025-06-25,,Farmacia Santa Clara,48600,Health,Débito,,yes
+txn-009,2025-07-19,,Aerolínea Cóndor Azul,612000,Travel,Crédito,,yes
+txn-010,2025-08-02,,Hostal Brisa Marina,340000,Travel,Crédito,,yes
+txn-011,2025-08-30,,Colibrí,22300,Transportation,Billetera,,yes
+txn-012,2025-10-11,,Óptica Visión Clara,285000,Health,Débito,,yes
+txn-013,2025-11-15,,Cine Faro,38000,Entertainment,Billetera,,yes
+txn-014,2025-12-20,,Tienda Nómada,245900,Shopping,Crédito,,yes
+txn-015,2025-12-27,,LA ESPIGA 014,208750,Food and Drinks,Débito,,yes
+txn-016,2025-12-31,,Café Lumbre,31000,Food and Drinks,Débito,,yes
+txn-017,2026-01-01,,Colibrí,27500,Transportation,Billetera,,yes
+txn-018,2026-01-05,,Pantalla Nube,26900,Subscriptions,Crédito,svc-stream,yes
+txn-019,2026-01-07,,Gimnasio Roca Fuerte,95000,Sports,Débito,svc-gym,yes
+txn-020,2026-01-10,,Lavandería Burbuja,42000,Other,Billetera,,yes
+txn-021,2026-01-16,,Mercado La Espiga,176900,Food and Drinks,Débito,,yes
+txn-022,2026-01-24,,Librería Tinta,54000,Shopping,Crédito,,yes
+txn-023,2026-01-31,,CAFE LUMBRE CL 85,17800,Food and Drinks,Crédito,,yes
+txn-024,2026-02-05,,Pantalla Nube,26900,Subscriptions,Crédito,svc-stream,yes
+txn-025,2026-02-07,,Gimnasio Roca Fuerte,95000,Sports,Débito,svc-gym,yes
+txn-026,2026-02-14,,Lavandería Burbuja,42000,Other,Billetera,,yes
+txn-027,2026-02-14,,Cine Faro,46000,Entertainment,Crédito,,yes
+txn-028,2026-02-14,,Café Lumbre,46000,Food and Drinks,Crédito,,yes
+txn-029,2026-02-20,,LA ESPIGA 014,193600,Food and Drinks,Débito,,yes
+txn-030,2026-02-28,,Colibrí,21400,Transportation,Billetera,,yes
+txn-031,2026-03-01,,Tienda Nómada,159900,Shopping,Crédito,,yes
+txn-032,2026-03-05,,Pantalla Nube,26900,Subscriptions,Crédito,svc-stream,yes
+txn-033,2026-03-09,,Gimnasio Roca Fuerte,95000,Sports,Débito,svc-gym,yes
+txn-034,2026-03-12,,Lavandería Burbuja,45000,Other,Billetera,,yes
+txn-035,2026-03-12,,Tienda Nómada,-159900,Shopping,Crédito,,yes
+txn-036,2026-03-14,,Taller Arcilla,80000,Entertainment,Débito,,yes
+txn-037,2026-03-21,,Mercado La Espiga,168450.50,Food and Drinks,Débito,,yes
+txn-038,2026-03-28,,Farmacia Santa Clara,52300,Health,Débito,,yes
+txn-039,2026-03-31,,Colibrí,19600,Transportation,Billetera,,yes
+txn-040,2026-04-05,,Pantalla Nube,29900,Subscriptions,Crédito,svc-stream,yes
+txn-041,2026-04-08,,Gimnasio Roca Fuerte,95000,Sports,Débito,svc-gym,yes
+txn-042,2026-04-11,,Taller Arcilla,80000,Entertainment,Débito,,yes
+txn-043,2026-04-15,,Mercado La Espiga,187300,Food and Drinks,Débito,,yes
+txn-044,2026-04-18,,Café Lumbre Chapinero,23500,Food and Drinks,Crédito,,yes
+txn-045,2026-04-19,,Lumbre Tostadores,36000,Food and Drinks,Crédito,,yes
+txn-046,2026-04-25,,Nómada Outlet,89900,Shopping,Crédito,,yes
+txn-047,2026-04-30,,Colibrí,24800,Transportation,Billetera,,yes
+txn-048,2026-05-02,,Panadería El Trigal,18000,Food and Drinks,Billetera,,yes
+txn-049,2026-05-05,,Pantalla Nube,29900,Subscriptions,Crédito,svc-stream,yes
+txn-050,2026-05-08,,Gimnasio Roca Fuerte,110000,Sports,Débito,svc-gym,yes
+txn-051,2026-05-09,,Panadería El Trigal,18000,Food and Drinks,Billetera,,yes
+txn-052,2026-05-10,,Taller Arcilla,104000,Entertainment,Débito,,yes
+txn-053,2026-05-12,,Nube Familiar,35900.50,Subscriptions,Crédito,svc-stream|svc-storage,yes
+txn-054,2026-05-15,,Mercado La Espiga,172000,Food and Drinks,Débito,,yes
+txn-055,2026-05-16,,Panadería El Trigal,21600,Food and Drinks,Billetera,,yes
+txn-056,2026-05-18,,Farmacia Santa Clara,61200,Health,Débito,,yes
+txn-057,2026-05-23,,Panadería El Trigal,19500,Food and Drinks,Billetera,,yes
+txn-058,2026-05-24,,Librería Tinta,47000,Shopping,Crédito,,yes
+txn-059,2026-05-27,,librería tinta,47000,Shopping,Débito,,yes
+txn-060,2026-05-29,,Panadería El Trigal,18000,Food and Drinks,Billetera,,yes
+txn-061,2026-05-31,,Colibrí,26100,Transportation,Billetera,,yes
+txn-062,2026-06-01,,Café Lumbre,18900,Food and Drinks,Crédito,,yes
+txn-063,2026-06-02,,Colibrí Plus,19900,Subscriptions,Crédito,,yes
+txn-064,2026-06-05,,Pantalla Nube,29900,Subscriptions,Crédito,svc-stream,yes
+txn-065,2026-06-06,,Panadería El Trigal,18000,Food and Drinks,Billetera,,yes
+txn-066,2026-06-08,,Gimnasio Roca Fuerte,110000,Sports,Débito,svc-gym,yes
+txn-067,2026-06-09,,Mercado La Espiga,195800,Food and Drinks,Débito,,yes
+txn-068,2026-06-10,,Hostal Brisa Marina,420000,Travel,Crédito,,yes
+txn-069,2026-06-11,,Hostal Brisa Marina,-120000,Travel,Crédito,,yes
+txn-070,2026-06-13,,Panadería El Trigal,20000,Food and Drinks,Billetera,,yes
+txn-071,2026-06-13,,Cine Faro,54000,Entertainment,Crédito,,yes
+txn-072,2026-06-14,,Mercado La Espiga,88000,Food and Drinks|Health,Débito,,yes
+txn-073,2026-06-15,,Colibrí,23400,Transportation,Billetera,,yes
+txn-074,2026-06-16,,Fonda Sol de Mimbre,32000,,Billetera,,yes
+txn-075,2026-06-17,,Café Lumbre,15400,Food and Drinks,,,yes
+txn-076,2026-06-18,,Tienda Nómada,,Shopping,Crédito,,yes
+txn-077,2026-06-18,,CAFE LUMBRE CL 85,21600,Food and Drinks,Crédito,,yes
+txn-078,2026-06-20,,Aerolínea Cóndor Azul,540000,Travel,Crédito,,yes
+txn-079,,,Farmacia Santa Clara,37800,Health,Débito,,yes
+txn-080,2026-04-22,,,45000,Other,Débito,,yes
+txn-081,2026-03-30,2026-04-02,Hostal Brisa Marina,380000,Travel,Crédito,,yes
+txn-082,2026-05-20,,Tienda Nómada,150000,Shopping,Débito|Crédito,,yes
+txn-083,,,Transferencia,60000,,Billetera,,yes
+txn-084,,,,,,,,yes
+txn-085,,,,,,,,yes
+txn-086,2026-04-12,,Cine Faro,0,Entertainment,Crédito,,yes
+txn-087,2026-02-18,,Pagos Andamio,12000,Other,Débito,,no
+txn-088,2026-04-12,,Nube Familiar,,Subscriptions,Crédito,svc-storage,yes
