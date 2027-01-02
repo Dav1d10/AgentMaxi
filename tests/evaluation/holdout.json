@@ -1,5 +1,5 @@
 {
-  "notice": "HOLDOUT. Do not read, run, or tune against these cases while developing the engine, tools, or prompts. See README.md.",
+  "notice": "HOLDOUT. Do not read, run, or tune against these cases while developing the engine, tools, or prompts. See FINANCIAL_EVALUATION.md.",
   "cases": [
     {
       "id": "latest-of-equal-amounts",

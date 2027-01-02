@@ -1,6 +1,6 @@
 """Load the synthetic evaluation dataset and compare answers with expected results.
 
-README.md describes the file formats and the adapter that an engine needs.
+FINANCIAL_EVALUATION.md describes the file formats and the adapter that an engine needs.
 """
 
 import csv

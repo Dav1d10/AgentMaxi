@@ -207,6 +207,6 @@ The `aws-sam-cli-managed-default` stack and its bucket remain because other SAM 
 | `src/requirements.txt` | Runtime dependencies packaged by SAM |
 | `requirements-dev.txt` | Runtime and local development dependencies |
 | `scripts` | Commands that use live services |
-| `tests` | Unit and integration tests |
+| `tests` | Unit and integration tests, and the [financial evaluation cases](tests/evaluation/FINANCIAL_EVALUATION.md) |
 | `template.yaml` | AWS SAM infrastructure |
 | `samconfig.toml` | SAM deployment settings |

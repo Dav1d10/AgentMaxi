@@ -9,6 +9,7 @@ A fixed synthetic ledger, questions about it, and expected results that were cal
 | `cases.json` | 32 development cases. |
 | `holdout.json` | 12 cases reserved for testing generalization. |
 | `harness.py` | Loads and validates the files, runs an answer function, and reports differences. |
+| `test_engine.py` | Connects the analytics engine and runs the development cases. |
 | `test_evaluation.py` | Checks that the files agree with themselves and that the harness detects wrong answers. |
 
 ## Holdout rule
@@ -21,7 +22,7 @@ The default tests skip the holdout file. To check both sets for consistency duri
 
 `evaluate(answer, dataset, cases)` calls `answer(dataset, query, as_of)` for each case and returns the differences by case ID. An empty dictionary means that every case passed. Empty runs and duplicate case IDs raise `ValueError`. An exception counts as a failure of that case, so a failed query never looks like an empty result.
 
-The adapter is that `answer` function. It must:
+The adapter is that `answer` function. `test_engine.py` has the one for the analytics engine. An adapter must:
 
 1. Translate the query below into the engine's own request, using `dataset.ledger` and `dataset.equivalences`.
 2. Return the engine's result as a dictionary with the keys described below. Convert names and types only; do not calculate, fill in, or sort results, other than sorting `record_ids` and `titles`, which are in ascending order.
@@ -33,6 +34,8 @@ assert evaluate(answer, load_dataset(), load_cases()) == {}
 ```
 
 Put the test that connects the engine in this folder so that it can import `harness`.
+
+The expected results list exclusions for each compared period, and the analytics engine lists them for all the periods together. Its adapter asks the engine for each period, and a separate test checks the combined list.
 
 The comparison is exact. Numbers must be `int` or `Decimal`, and `float` always fails. Dates are ISO strings. Missing keys, unexpected keys, and a different order are all differences.
 
