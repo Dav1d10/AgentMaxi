@@ -2,7 +2,7 @@
 
 Agent Maxi is a personal finance assistant that reconciles bank purchase notifications with an existing Notion expense database and delivers financial insights through messaging.
 
-The project is in early development. It currently provides a health endpoint, its AWS Lambda adapter, and an initial AWS SAM template.
+The project is in early development. It currently provides a health endpoint, its AWS Lambda adapter, an AWS SAM template, and a read-only adapter for the Notion ledger.
 
 ## Requirements
 
@@ -49,6 +49,27 @@ server-generated `request_id` that matches the error log. The error log contains
 the exception type and up to 20 code locations with file names, line numbers,
 and function names. It omits the exception message. Keep `MAXI_LOG_LEVEL` at
 `ERROR` or below to retain those records.
+
+### Notion access
+
+The ledger adapter reads these variables only when it is used. The HTTP service
+starts without them.
+
+| Variable | Purpose |
+| --- | --- |
+| `MAXI_NOTION_TOKEN` | Token of the Notion integration. Treat it as a secret. |
+| `MAXI_NOTION_DATA_SOURCE_ID` | ID of the `Transactions` data source, from **Manage data sources → Copy data source ID**. |
+
+The integration needs only the read content capability, and access to both
+`Transactions` and the database behind its `Monthly Services` relation. Without
+the second one, Notion omits the relation and the read fails.
+
+To check access, save both variables in `.env.local`, which Git ignores. The
+command reads the whole ledger and prints only counts and dates:
+
+```bash
+uv run --no-project --env-file .env.local .venv/bin/python scripts/check_notion.py
+```
 
 ## Checks
 
@@ -153,6 +174,7 @@ The `aws-sam-cli-managed-default` stack and its bucket remain because other SAM 
 | `src/maxi/handlers` | AWS Lambda entry points |
 | `src/requirements.txt` | Runtime dependencies packaged by SAM |
 | `requirements-dev.txt` | Runtime and local development dependencies |
+| `scripts` | Commands for checks against live services |
 | `tests` | Unit and integration tests |
 | `template.yaml` | AWS SAM infrastructure |
 | `samconfig.toml` | SAM deployment settings |
