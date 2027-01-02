@@ -15,6 +15,9 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Personal financial data, such as merchant groups under review
+.private/
+
 # Local configuration and build artifacts
 .env
 .env.*
