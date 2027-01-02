@@ -1,0 +1,610 @@
+{
+  "notice": "HOLDOUT. Do not read, run, or tune against these cases while developing the engine, tools, or prompts. See README.md.",
+  "cases": [
+    {
+      "id": "latest-of-equal-amounts",
+      "question": "¿Cuáles fueron las tres últimas compras de 18.000 en la panadería El Trigal?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "transactions",
+        "filters": {"merchants": ["Panadería El Trigal"], "min_amount": 18000, "max_amount": 18000},
+        "order_by": {"measure": "amount", "direction": "desc"},
+        "limit": 3
+      },
+      "expected": {
+        "start": null,
+        "end": null,
+        "matched": 4,
+        "total": 72000,
+        "average": 18000,
+        "missing_amount": 0,
+        "refunds": {"count": 0, "total": 0},
+        "excluded": {"count": 0, "reasons": {}},
+        "record_ids": ["txn-048", "txn-051", "txn-060", "txn-065"],
+        "blank_records": 2,
+        "unknown_names": [],
+        "transactions": ["txn-065", "txn-060", "txn-051"],
+        "omitted_transactions": 1
+      },
+      "evidence": {"excluded": {"": {}}, "after_as_of": []}
+    },
+    {
+      "id": "week-so-far",
+      "question": "¿Cómo va esta semana frente a la pasada?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "comparison",
+        "period": {"unit": "week", "containing": "2026-06-18"},
+        "compare_to": "previous",
+        "measure": "total"
+      },
+      "expected": {
+        "blank_records": 2,
+        "unknown_names": [],
+        "after_as_of": 1,
+        "current": {
+          "start": "2026-06-15",
+          "end": "2026-06-18",
+          "matched": 5,
+          "total": 92400,
+          "average": 23100,
+          "missing_amount": 1,
+          "refunds": {"count": 0, "total": 0},
+          "excluded": {"count": 3, "reasons": {"date_range": 1, "missing_date": 2}},
+          "record_ids": ["txn-073", "txn-074", "txn-075", "txn-076", "txn-077"]
+        },
+        "earlier": {
+          "start": "2026-06-08",
+          "end": "2026-06-11",
+          "before_ledger_start": false,
+          "matched": 4,
+          "total": 605800,
+          "average": 151450,
+          "missing_amount": 0,
+          "refunds": {"count": 1, "total": -120000},
+          "excluded": {"count": 3, "reasons": {"date_range": 1, "missing_date": 2}},
+          "record_ids": ["txn-066", "txn-067", "txn-068", "txn-069"]
+        },
+        "difference": -513400,
+        "percentage_change": -84.75,
+        "percentage_reason": null
+      },
+      "evidence": {
+        "excluded": {
+          "current": {"txn-079": ["missing_date"], "txn-081": ["date_range"], "txn-083": ["missing_date"]},
+          "earlier": {"txn-079": ["missing_date"], "txn-081": ["date_range"], "txn-083": ["missing_date"]}
+        },
+        "after_as_of": ["txn-078"]
+      }
+    },
+    {
+      "id": "week-vs-usual",
+      "question": "¿La semana del 8 de junio gasté en comida más de lo normal, comparado con las tres semanas anteriores?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "baseline",
+        "period": {"unit": "week", "containing": "2026-06-08"},
+        "filters": {"categories": ["Food and Drinks"]},
+        "baseline_periods": 3,
+        "measure": "total"
+      },
+      "expected": {
+        "blank_records": 2,
+        "unknown_names": [],
+        "after_as_of": 0,
+        "current": {
+          "start": "2026-06-08",
+          "end": "2026-06-14",
+          "matched": 2,
+          "total": 215800,
+          "average": 107900,
+          "missing_amount": 0,
+          "refunds": {"count": 0, "total": 0},
+          "excluded": {"count": 2, "reasons": {"missing_category": 1, "missing_date": 1, "multiple_categories": 1}},
+          "record_ids": ["txn-067", "txn-070"]
+        },
+        "baseline": {
+          "value": 24800,
+          "reason": null,
+          "periods": [
+            {
+              "start": "2026-05-18",
+              "end": "2026-05-24",
+              "matched": 1,
+              "total": 19500,
+              "average": 19500,
+              "missing_amount": 0,
+              "refunds": {"count": 0, "total": 0},
+              "excluded": {"count": 1, "reasons": {"missing_category": 1, "missing_date": 1}},
+              "record_ids": ["txn-057"]
+            },
+            {
+              "start": "2026-05-25",
+              "end": "2026-05-31",
+              "matched": 1,
+              "total": 18000,
+              "average": 18000,
+              "missing_amount": 0,
+              "refunds": {"count": 0, "total": 0},
+              "excluded": {"count": 1, "reasons": {"missing_category": 1, "missing_date": 1}},
+              "record_ids": ["txn-060"]
+            },
+            {
+              "start": "2026-06-01",
+              "end": "2026-06-07",
+              "matched": 2,
+              "total": 36900,
+              "average": 18450,
+              "missing_amount": 0,
+              "refunds": {"count": 0, "total": 0},
+              "excluded": {"count": 1, "reasons": {"missing_category": 1, "missing_date": 1}},
+              "record_ids": ["txn-062", "txn-065"]
+            }
+          ],
+          "left_out": []
+        },
+        "difference": 191000,
+        "percentage_change": 770.16,
+        "percentage_reason": null
+      },
+      "evidence": {
+        "excluded": {
+          "current": {"txn-072": ["multiple_categories"], "txn-083": ["missing_category", "missing_date"]},
+          "baseline.periods.0": {"txn-083": ["missing_category", "missing_date"]},
+          "baseline.periods.1": {"txn-083": ["missing_category", "missing_date"]},
+          "baseline.periods.2": {"txn-083": ["missing_category", "missing_date"]}
+        },
+        "after_as_of": []
+      }
+    },
+    {
+      "id": "holidays-by-month-and-card",
+      "question": "¿Cuánto gasté entre el 27 de diciembre y el 5 de enero, por mes y medio de pago?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "aggregate",
+        "period": {"unit": "custom", "start": "2025-12-27", "end": "2026-01-05"},
+        "group_by": ["month", "card"],
+        "order_by": {"measure": "total", "direction": "desc"}
+      },
+      "expected": {
+        "start": "2025-12-27",
+        "end": "2026-01-05",
+        "matched": 4,
+        "total": 294150,
+        "average": 73537.5,
+        "missing_amount": 0,
+        "refunds": {"count": 0, "total": 0},
+        "excluded": {"count": 3, "reasons": {"date_range": 1, "missing_date": 2}},
+        "record_ids": ["txn-015", "txn-016", "txn-017", "txn-018"],
+        "blank_records": 2,
+        "unknown_names": [],
+        "groups": [
+          {
+            "key": {"month": "2025-12-01", "card": "Débito"},
+            "matched": 2,
+            "total": 239750,
+            "average": 119875,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 81.51,
+            "share_reason": null,
+            "record_ids": ["txn-015", "txn-016"]
+          },
+          {
+            "key": {"month": "2026-01-01", "card": "Billetera"},
+            "matched": 1,
+            "total": 27500,
+            "average": 27500,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 9.35,
+            "share_reason": null,
+            "record_ids": ["txn-017"]
+          },
+          {
+            "key": {"month": "2026-01-01", "card": "Crédito"},
+            "matched": 1,
+            "total": 26900,
+            "average": 26900,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 9.14,
+            "share_reason": null,
+            "record_ids": ["txn-018"]
+          }
+        ],
+        "omitted_groups": 0
+      },
+      "evidence": {
+        "excluded": {"": {"txn-079": ["missing_date"], "txn-081": ["date_range"], "txn-083": ["missing_date"]}},
+        "after_as_of": []
+      }
+    },
+    {
+      "id": "market-by-title",
+      "question": "¿Con qué nombres aparece el mercado La Espiga y cuánto suma cada uno?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "aggregate",
+        "filters": {"merchants": ["Mercado La Espiga"]},
+        "group_by": ["title"],
+        "order_by": {"measure": "total", "direction": "desc"}
+      },
+      "expected": {
+        "start": null,
+        "end": null,
+        "matched": 11,
+        "total": 1888750.5,
+        "average": 171704.59,
+        "missing_amount": 0,
+        "refunds": {"count": 0, "total": 0},
+        "excluded": {"count": 1, "reasons": {"missing_merchant": 1}},
+        "record_ids": [
+          "txn-001", "txn-003", "txn-007", "txn-015", "txn-021", "txn-029", "txn-037", "txn-043", "txn-054",
+          "txn-067", "txn-072"
+        ],
+        "blank_records": 2,
+        "unknown_names": [],
+        "groups": [
+          {
+            "key": {"title": "Mercado La Espiga"},
+            "matched": 8,
+            "total": 1335150.5,
+            "average": 166893.81,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 70.69,
+            "share_reason": null,
+            "record_ids": ["txn-001", "txn-003", "txn-021", "txn-037", "txn-043", "txn-054", "txn-067", "txn-072"]
+          },
+          {
+            "key": {"title": "LA ESPIGA 014"},
+            "matched": 3,
+            "total": 553600,
+            "average": 184533.33,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 29.31,
+            "share_reason": null,
+            "record_ids": ["txn-007", "txn-015", "txn-029"]
+          }
+        ],
+        "omitted_groups": 0
+      },
+      "evidence": {"excluded": {"": {"txn-080": ["missing_merchant"]}}, "after_as_of": []}
+    },
+    {
+      "id": "patterns-in-april",
+      "question": "Estamos a 16 de abril: ¿qué cobros se repiten con regularidad?",
+      "as_of": "2026-04-16",
+      "query": {"kind": "recurring", "evidence": ["detected_pattern"]},
+      "expected": {
+        "blank_records": 2,
+        "after_as_of": 37,
+        "detected_pattern": {
+          "excluded": {"count": 3, "reasons": {"date_range": 1, "missing_date": 2}},
+          "patterns": {
+            "Gimnasio Roca Fuerte": {
+              "cadence": "monthly",
+              "charges": 4,
+              "linked_charges": 4,
+              "first_date": "2026-01-07",
+              "last_date": "2026-04-08",
+              "last_amount": 95000,
+              "minimum": 95000,
+              "maximum": 95000,
+              "total": 380000,
+              "lapsed": false,
+              "record_ids": ["txn-019", "txn-025", "txn-033", "txn-041"]
+            },
+            "Lavandería Burbuja": {
+              "cadence": "monthly",
+              "charges": 3,
+              "linked_charges": 0,
+              "first_date": "2026-01-10",
+              "last_date": "2026-03-12",
+              "last_amount": 45000,
+              "minimum": 42000,
+              "maximum": 45000,
+              "total": 129000,
+              "lapsed": false,
+              "record_ids": ["txn-020", "txn-026", "txn-034"]
+            },
+            "Pantalla Nube": {
+              "cadence": "monthly",
+              "charges": 4,
+              "linked_charges": 4,
+              "first_date": "2026-01-05",
+              "last_date": "2026-04-05",
+              "last_amount": 29900,
+              "minimum": 26900,
+              "maximum": 29900,
+              "total": 110600,
+              "lapsed": false,
+              "record_ids": ["txn-018", "txn-024", "txn-032", "txn-040"]
+            }
+          }
+        },
+        "limitations": ["yearly_charges_not_detected", "mixed_purchases_may_hide_pattern"]
+      },
+      "evidence": {
+        "excluded": {
+          "detected_pattern": {"txn-079": ["missing_date"], "txn-081": ["date_range"], "txn-083": ["missing_date"]}
+        },
+        "after_as_of": [
+          "txn-044", "txn-045", "txn-046", "txn-047", "txn-048", "txn-049", "txn-050", "txn-051", "txn-052",
+          "txn-053", "txn-054", "txn-055", "txn-056", "txn-057", "txn-058", "txn-059", "txn-060", "txn-061",
+          "txn-062", "txn-063", "txn-064", "txn-065", "txn-066", "txn-067", "txn-068", "txn-069", "txn-070",
+          "txn-071", "txn-072", "txn-073", "txn-074", "txn-075", "txn-076", "txn-077", "txn-078", "txn-080",
+          "txn-082"
+        ]
+      }
+    },
+    {
+      "id": "refund-week-shares",
+      "question": "¿Cómo se repartió por tienda lo que gasté en compras la semana del 9 de marzo?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "aggregate",
+        "period": {"unit": "week", "containing": "2026-03-09"},
+        "filters": {"categories": ["Shopping"]},
+        "group_by": ["merchant"],
+        "order_by": {"measure": "total", "direction": "desc"}
+      },
+      "expected": {
+        "start": "2026-03-09",
+        "end": "2026-03-15",
+        "matched": 1,
+        "total": -159900,
+        "average": -159900,
+        "missing_amount": 0,
+        "refunds": {"count": 1, "total": -159900},
+        "excluded": {"count": 1, "reasons": {"missing_category": 1, "missing_date": 1}},
+        "record_ids": ["txn-035"],
+        "blank_records": 2,
+        "unknown_names": [],
+        "groups": [
+          {
+            "key": {"merchant": "Tienda Nómada"},
+            "matched": 1,
+            "total": -159900,
+            "average": -159900,
+            "missing_amount": 0,
+            "refunds": {"count": 1, "total": -159900},
+            "share": null,
+            "share_reason": "negative_total",
+            "record_ids": ["txn-035"]
+          }
+        ],
+        "omitted_groups": 0
+      },
+      "evidence": {"excluded": {"": {"txn-083": ["missing_category", "missing_date"]}}, "after_as_of": []}
+    },
+    {
+      "id": "two-weeks-so-far",
+      "question": "Del 8 al 21 de junio, ¿cómo voy frente a las dos semanas anteriores?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "comparison",
+        "period": {"unit": "custom", "start": "2026-06-08", "end": "2026-06-21"},
+        "compare_to": "previous",
+        "measure": "total"
+      },
+      "expected": {
+        "blank_records": 2,
+        "unknown_names": [],
+        "after_as_of": 1,
+        "current": {
+          "start": "2026-06-08",
+          "end": "2026-06-18",
+          "matched": 12,
+          "total": 860200,
+          "average": 78200,
+          "missing_amount": 1,
+          "refunds": {"count": 1, "total": -120000},
+          "excluded": {"count": 3, "reasons": {"date_range": 1, "missing_date": 2}},
+          "record_ids": [
+            "txn-066", "txn-067", "txn-068", "txn-069", "txn-070", "txn-071", "txn-072", "txn-073", "txn-074",
+            "txn-075", "txn-076", "txn-077"
+          ]
+        },
+        "earlier": {
+          "start": "2026-05-25",
+          "end": "2026-06-04",
+          "before_ledger_start": false,
+          "matched": 5,
+          "total": 129900,
+          "average": 25980,
+          "missing_amount": 0,
+          "refunds": {"count": 0, "total": 0},
+          "excluded": {"count": 3, "reasons": {"date_range": 1, "missing_date": 2}},
+          "record_ids": ["txn-059", "txn-060", "txn-061", "txn-062", "txn-063"]
+        },
+        "difference": 730300,
+        "percentage_change": 562.2,
+        "percentage_reason": null
+      },
+      "evidence": {
+        "excluded": {
+          "current": {"txn-079": ["missing_date"], "txn-081": ["date_range"], "txn-083": ["missing_date"]},
+          "earlier": {"txn-079": ["missing_date"], "txn-081": ["date_range"], "txn-083": ["missing_date"]}
+        },
+        "after_as_of": ["txn-078"]
+      }
+    },
+    {
+      "id": "quarter-vs-full-quarter",
+      "question": "¿Cuántas transacciones de salud llevo este trimestre frente a todo el trimestre pasado?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "comparison",
+        "period": {"unit": "quarter", "containing": "2026-06-18"},
+        "filters": {"categories": ["Health"]},
+        "compare_to": "previous",
+        "full_earlier_period": true,
+        "measure": "count"
+      },
+      "expected": {
+        "blank_records": 2,
+        "unknown_names": [],
+        "after_as_of": 0,
+        "current": {
+          "start": "2026-04-01",
+          "end": "2026-06-18",
+          "matched": 1,
+          "total": 61200,
+          "average": 61200,
+          "missing_amount": 0,
+          "refunds": {"count": 0, "total": 0},
+          "excluded": {"count": 4, "reasons": {"missing_category": 2, "missing_date": 2, "multiple_categories": 1}},
+          "record_ids": ["txn-056"]
+        },
+        "earlier": {
+          "start": "2026-01-01",
+          "end": "2026-03-31",
+          "before_ledger_start": false,
+          "matched": 1,
+          "total": 52300,
+          "average": 52300,
+          "missing_amount": 0,
+          "refunds": {"count": 0, "total": 0},
+          "excluded": {"count": 2, "reasons": {"missing_category": 1, "missing_date": 2}},
+          "record_ids": ["txn-038"]
+        },
+        "difference": 0,
+        "percentage_change": 0,
+        "percentage_reason": null
+      },
+      "evidence": {
+        "excluded": {
+          "current": {
+            "txn-072": ["multiple_categories"],
+            "txn-074": ["missing_category"],
+            "txn-079": ["missing_date"],
+            "txn-083": ["missing_category", "missing_date"]
+          },
+          "earlier": {"txn-079": ["missing_date"], "txn-083": ["missing_category", "missing_date"]}
+        },
+        "after_as_of": []
+      }
+    },
+    {
+      "id": "credit-without-travel",
+      "question": "¿Cuánto pagué con crédito en junio sin contar viajes ni Café Lumbre?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "aggregate",
+        "period": {"unit": "month", "containing": "2026-06-01"},
+        "filters": {"cards": ["Crédito"], "exclude_categories": ["Travel"], "exclude_merchants": ["Café Lumbre"]}
+      },
+      "expected": {
+        "start": "2026-06-01",
+        "end": "2026-06-30",
+        "matched": 4,
+        "total": 103800,
+        "average": 34600,
+        "missing_amount": 1,
+        "refunds": {"count": 0, "total": 0},
+        "excluded": {"count": 0, "reasons": {}},
+        "record_ids": ["txn-063", "txn-064", "txn-071", "txn-076"],
+        "blank_records": 2,
+        "unknown_names": []
+      },
+      "evidence": {"excluded": {"": {}}, "after_as_of": []}
+    },
+    {
+      "id": "services-in-may",
+      "question": "¿Cuánto pagué a cada comercio en mayo por servicios mensuales? Ordénalos de menor a mayor gasto.",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "aggregate",
+        "period": {"unit": "month", "containing": "2026-05-01"},
+        "filters": {"service_linked": true},
+        "group_by": ["merchant"],
+        "order_by": {"measure": "total", "direction": "asc"}
+      },
+      "expected": {
+        "start": "2026-05-01",
+        "end": "2026-05-31",
+        "matched": 3,
+        "total": 175800.5,
+        "average": 58600.17,
+        "missing_amount": 0,
+        "refunds": {"count": 0, "total": 0},
+        "excluded": {"count": 0, "reasons": {}},
+        "record_ids": ["txn-049", "txn-050", "txn-053"],
+        "blank_records": 2,
+        "unknown_names": [],
+        "groups": [
+          {
+            "key": {"merchant": "Pantalla Nube"},
+            "matched": 1,
+            "total": 29900,
+            "average": 29900,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 17.01,
+            "share_reason": null,
+            "record_ids": ["txn-049"]
+          },
+          {
+            "key": {"merchant": "Nube Familiar"},
+            "matched": 1,
+            "total": 35900.5,
+            "average": 35900.5,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 20.42,
+            "share_reason": null,
+            "record_ids": ["txn-053"]
+          },
+          {
+            "key": {"merchant": "Gimnasio Roca Fuerte"},
+            "matched": 1,
+            "total": 110000,
+            "average": 110000,
+            "missing_amount": 0,
+            "refunds": {"count": 0, "total": 0},
+            "share": 62.57,
+            "share_reason": null,
+            "record_ids": ["txn-050"]
+          }
+        ],
+        "omitted_groups": 0
+      },
+      "evidence": {"excluded": {"": {}}, "after_as_of": []}
+    },
+    {
+      "id": "empty-grouped-month",
+      "question": "¿Cuánto gasté en febrero en cada comercio de la categoría de viajes?",
+      "as_of": "2026-06-18",
+      "query": {
+        "kind": "aggregate",
+        "period": {"unit": "month", "containing": "2026-02-01"},
+        "filters": {"categories": ["Travel"]},
+        "group_by": ["merchant"],
+        "order_by": {"measure": "total", "direction": "desc"}
+      },
+      "expected": {
+        "start": "2026-02-01",
+        "end": "2026-02-28",
+        "matched": 0,
+        "total": 0,
+        "average": null,
+        "missing_amount": 0,
+        "refunds": {"count": 0, "total": 0},
+        "excluded": {"count": 2, "reasons": {"date_range": 1, "missing_category": 1, "missing_date": 1}},
+        "record_ids": [],
+        "blank_records": 2,
+        "unknown_names": [],
+        "groups": [],
+        "omitted_groups": 0
+      },
+      "evidence": {
+        "excluded": {"": {"txn-081": ["date_range"], "txn-083": ["missing_category", "missing_date"]}},
+        "after_as_of": []
+      }
+    }
+  ]
+}
