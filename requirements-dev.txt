@@ -1,4 +1,6 @@
 -r src/requirements.txt
+# Lets local commands use the credentials of `aws login`.
+botocore[crt]>=1.43,<2
 uvicorn>=0.34,<1
 pytest>=8,<10
 ruff>=0.17.8,<0.18
