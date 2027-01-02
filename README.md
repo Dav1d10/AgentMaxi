@@ -2,7 +2,7 @@
 
 Agent Maxi is a personal finance assistant that reconciles bank purchase notifications with an existing Notion expense database and delivers financial insights through messaging.
 
-The project is in early development. It currently provides a health endpoint, its AWS Lambda adapter, an AWS SAM template, and a read-only adapter for the Notion ledger.
+The project is in early development. It currently provides a health endpoint, its AWS Lambda adapter, an AWS SAM template, a read-only adapter for the Notion ledger, and an engine that answers financial queries about it.
 
 ## Requirements
 
@@ -71,6 +71,38 @@ command reads the whole ledger and prints only counts and dates:
 uv run --no-project --env-file .env.local .venv/bin/python scripts/check_notion.py
 ```
 
+### Merchant groups
+
+The same merchant can appear in the ledger under several titles. Maxi adds them
+up as one merchant only when the owner has approved the group. Any other title
+stays separate.
+
+Propose groups from the titles in the ledger. This needs the Notion variables
+above. The file contains real merchants, so the command writes only to a path
+that Git ignores, and it does not replace an existing file:
+
+```bash
+uv run --no-project --env-file .env.local .venv/bin/python scripts/merchant_groups.py propose
+```
+
+Review `.private/merchant-groups.json`. Similar names are not proof that two
+titles are the same merchant, so correct or remove groups as needed. `merchant`
+is the name that represents the group. Titles under `ungrouped` stay separate
+unless you move them to a group. Then set `approved` to `true`.
+
+Store the approved file, using AWS credentials for the target project and the
+`MerchantEquivalencesTableName` stack output:
+
+```bash
+AWS_DEFAULT_REGION=us-east-2 .venv/bin/python scripts/merchant_groups.py store --table "$maxi_merchant_table"
+```
+
+The command rejects a file that is not approved or that contradicts itself. It
+lists where each problem is, such as `group 12, title 3`, without printing the
+merchant. Groups and titles are counted from 1, in the order of the file. Use
+`--replace` only after reviewing the entire file against the latest corrections.
+It overwrites all stored groups and fails if the table changes during the write.
+
 ## Checks
 
 ```bash
@@ -91,7 +123,7 @@ To apply formatting and safe lint fixes:
 
 ## Infrastructure
 
-`template.yaml` defines the function, its HTTP API, a log group that keeps records for 14 days, a role that can write only to that log group, and a monthly cost budget. `samconfig.toml` sets the stack name (`maxi-development`) and the region (`us-east-2`) for the commands below.
+`template.yaml` defines the function, its HTTP API, a log group that keeps records for 14 days, a role that can write only to that log group, an encrypted DynamoDB table for the approved merchant equivalences, and a monthly cost budget. The function does not use the table yet, so its role has no access to it. `samconfig.toml` sets the stack name (`maxi-development`) and the region (`us-east-2`) for the commands below.
 
 Validate the template, without AWS credentials:
 
@@ -159,7 +191,7 @@ The USD 5 monthly budget covers the entire AWS project. It emails when the month
 sam delete
 ```
 
-Answer yes to deleting the stack and its `maxi-development` folder in S3. This removes the API, function, role, log group with its logs, and budget. Cost alerts stop at that point, so check the Billing console for charges that post later.
+Answer yes to deleting the stack and its `maxi-development` folder in S3. This removes the API, function, role, log group with its logs, and budget. The merchant equivalences table remains, with deletion protection on, and a new deployment creates another one. To delete it, turn off its deletion protection in the DynamoDB console first. Cost alerts stop at that point, so check the Billing console for charges that post later.
 
 The `aws-sam-cli-managed-default` stack and its bucket remain because other SAM applications in the region may share them. S3 records a delete marker for each deleted key, so the packages' object versions remain billable. In a shared bucket, use **Show versions** in the S3 console to remove object versions and delete markers under `maxi-development/`. If the bucket is dedicated to Maxi, use **Empty** in the S3 console and then delete the managed stack from the CloudFormation console.
 
@@ -174,7 +206,7 @@ The `aws-sam-cli-managed-default` stack and its bucket remain because other SAM 
 | `src/maxi/handlers` | AWS Lambda entry points |
 | `src/requirements.txt` | Runtime dependencies packaged by SAM |
 | `requirements-dev.txt` | Runtime and local development dependencies |
-| `scripts` | Commands for checks against live services |
+| `scripts` | Commands that use live services |
 | `tests` | Unit and integration tests |
 | `template.yaml` | AWS SAM infrastructure |
 | `samconfig.toml` | SAM deployment settings |

@@ -108,6 +108,30 @@ Resources:
         - Key: Environment
           Value: !Ref Environment
 
+  # Holds the merchant equivalences the owner approved, as a single item. They
+  # cannot be rebuilt without the owner, so the table outlives the stack and
+  # earlier versions can be restored.
+  MerchantEquivalencesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      DeletionProtectionEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      Tags:
+        - Key: Project
+          Value: agent-maxi
+        - Key: Environment
+          Value: !Ref Environment
+
   # Covers the whole AWS project, including resources outside this stack. It has
   # no fixed name because changing its notifications replaces the budget, and
   # budget names must be unique.
@@ -153,3 +177,6 @@ Outputs:
   BudgetName:
     Description: Name of the monthly cost budget
     Value: !Ref MonthlyCostBudget
+  MerchantEquivalencesTableName:
+    Description: Name of the table with the approved merchant equivalences
+    Value: !Ref MerchantEquivalencesTable
